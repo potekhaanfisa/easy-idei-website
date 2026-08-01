@@ -1,0 +1,434 @@
+/* ==========================================================================
+   Лёгкие идеи — Вероника Цыпченко
+   Структура файла:
+   1. Шрифты, переменные, сброс      7. Лекции
+   2. Базовая типографика            8. Блог + модалка
+   3. Заголовки секций               9. Преимущества
+   4. Кнопки                        10. Партнёры
+   5. Шапка и меню                  11. Контакты + форма Битрикс
+   6. Главный экран / О компании    12. Футер, cookie-баннер, анимации
+   13. Hover-эффекты (только для мыши)
+   14. Адаптив: 992 / 769-992 / 768 / 480
+   ========================================================================== */
+
+/* ============================= 1. Шрифты, переменные, сброс ============== */
+@font-face{font-family:'Rainer';src:url('assets/fonts/Rainer-Light.otf') format('opentype');font-weight:300;font-style:normal;font-display:swap}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+    --primary-color:#000;--secondary-color:#fff;--accent-color:#f5f5f5;
+    --text-color:#333;--light-gray:#f0f0f0;--medium-gray:#666;--dark-gray:#222;
+    --font-body:'PT Sans Narrow',sans-serif;
+    --font-display:'Rainer','Source Sans 3','PT Sans Narrow',sans-serif;
+    --transition:all 0.3s ease;
+    --shadow:0 5px 15px rgba(0,0,0,0.1);
+    --border-radius:8px;--card-radius:15px;--card-radius-mobile:20px
+}
+
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);font-weight:400;line-height:1.6;color:var(--text-color);background-color:var(--secondary-color);overflow-x:hidden}
+img{max-width:100%}
+.container{width:100%;max-width:1200px;margin:0 auto;padding:0 20px}
+.section{padding:100px 0}
+
+/* ============================= 2. Базовая типографика ==================== */
+/* Основной текст — PT Sans Narrow, как пункты меню */
+body,p,li,.company-text p,.about-text p,.advantage-text,.footer-text p,
+.dropdown-link,.partner-link,
+.blog-text,.blog-date,.blog-modal-text,.blog-modal-date,.cookie-banner p{
+    font-family:var(--font-body);font-weight:400;font-size:18px;line-height:1.6
+}
+/* Акцентные подзаголовки — Rainer (fallback: Source Sans 3 → PT Sans Narrow) */
+.main-title,.section-title,.door-name,.tshirt-title,.lecture-single-title,
+.advantage-number,.partners-category-title,.blog-title,.blog-modal-title,.footer-logo span{
+    font-family:var(--font-display);font-weight:300;letter-spacing:0.5px
+}
+.main-title{font-size:4rem;color:var(--secondary-color);text-shadow:0 2px 10px rgba(0,0,0,0.8)}
+.door-name,.tshirt-title{font-size:1.4rem;color:var(--primary-color);text-align:center}
+.lecture-single-title{font-size:2.2rem}
+.advantage-number{font-size:2rem;color:var(--primary-color);transition:color 0.3s ease}
+.dropdown-link{font-family:var(--font-body);font-weight:700}
+
+/* ============================= 3. Заголовки секций ======================= */
+/* Единый стиль: центр, Rainer, подчёркивание 80×2 под каждым заголовком */
+.section-title{
+    text-align:center;width:100%;font-size:2.5rem;margin-bottom:3rem;
+    position:relative;color:var(--primary-color)
+}
+.section-title::after{
+    content:'';position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);
+    width:80px;height:2px;background-color:currentColor;opacity:0.85
+}
+/* На тёмных секциях заголовок и линия белые */
+.about-section .section-title,.partners-section .section-title,.contacts-section .section-title{color:#fff}
+/* Заголовок «О компании» скрыт по макету */
+.company-text .section-title{display:none}
+.section-header{margin-bottom:10px}
+
+/* ============================= 4. Кнопки ================================= */
+.btn,.door-add-btn,.tshirt-add-btn,.lecture-single-enroll-btn,
+.blog-load-more-btn,.blog-collapse-btn,.cookie-btn{
+    font-family:var(--font-body);font-weight:700;letter-spacing:1px;font-size:1rem;
+    background-color:var(--primary-color);color:var(--secondary-color);
+    border:none;border-radius:50px;padding:12px 30px;cursor:pointer;
+    transition:var(--transition);display:inline-flex;align-items:center;justify-content:center;gap:8px
+}
+.door-add-btn,.tshirt-add-btn{margin:auto auto 0;padding:12px 25px;width:100%;max-width:200px}
+.lecture-single-enroll-btn{margin:0 auto;min-width:180px;padding:12px 35px}
+.blog-load-more-btn,.blog-collapse-btn{padding:12px 35px}
+.blog-collapse-btn{background-color:var(--light-gray);color:var(--primary-color);border:1px solid var(--primary-color);margin-left:15px}
+/* Круглые кнопки-стрелки каруселей */
+.doors-btn,.tshirts-btn,.lecture-single-btn,.partners-btn{
+    width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background-color:var(--secondary-color);border:1px solid var(--primary-color);color:var(--primary-color);
+    cursor:pointer;transition:var(--transition);pointer-events:auto
+}
+.partners-btn{background-color:#222;border-color:#444;color:#fff}
+.doors-btn svg,.tshirts-btn svg,.partners-btn svg{width:24px;height:24px;stroke:currentColor}
+.lecture-single-btn svg{width:25px;height:25px;stroke:currentColor}
+/* Общая раскладка блоков со стрелками */
+.doors-controls,.tshirts-controls,.lecture-single-controls,.partners-controls{
+    position:absolute;top:50%;transform:translateY(-50%);display:flex;
+    justify-content:space-between;z-index:20;pointer-events:none
+}
+.doors-controls,.partners-controls{left:0;right:0}
+.tshirts-controls,.lecture-single-controls{left:-30px;right:-30px}
+
+/* ============================= 5. Шапка и меню =========================== */
+.header{position:fixed;top:0;left:0;width:100%;background-color:transparent;z-index:1000;padding:20px 0}
+.header-content{display:flex;justify-content:space-between;align-items:center}
+.logo{position:fixed;top:20px;left:20px;z-index:1001;cursor:pointer}
+.logo-img{height:50px;width:50px;object-fit:cover;transition:var(--transition)}
+.menu-wrapper{position:fixed;top:20px;right:20px;z-index:1001;cursor:pointer;padding-bottom:20px}
+.menu-icon{width:50px;height:50px;border-radius:50%;background-color:rgba(255,255,255,0.2);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:var(--primary-color);box-shadow:0 2px 10px rgba(0,0,0,0.2);cursor:pointer;position:relative;z-index:1002;transition:var(--transition)}
+.dropdown-menu{position:absolute;top:calc(100% + 10px);right:0;background-color:var(--secondary-color);min-width:250px;border-radius:var(--border-radius);box-shadow:0 10px 30px rgba(0,0,0,0.2);opacity:0;visibility:hidden;transform:translateY(-20px);transition:all 0.3s cubic-bezier(0.4,0,0.2,1);z-index:1001;pointer-events:none}
+/* Открытие по клику (мобильные + десктоп); hover-вариант — в блоке 13 */
+.menu-wrapper.active .dropdown-menu{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+.dropdown-menu::before{content:'';position:absolute;top:-20px;left:0;right:0;height:20px;background:transparent}
+.dropdown-menu ul{list-style:none;padding:15px 0;margin:0}
+.dropdown-menu li{border-bottom:1px solid #eee}
+.dropdown-menu li:last-child{border-bottom:none}
+.dropdown-link{display:block;padding:12px 25px;color:var(--text-color);text-decoration:none;transition:var(--transition);white-space:nowrap}
+
+/* ============================= 6. Главный экран / О компании ============= */
+.main-screen{height:100vh;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--secondary-color);background-image:url('assets/images/back/back1.png');background-size:cover;background-position:center;background-attachment:fixed}
+.main-screen::before{content:'';position:absolute;inset:0;background-color:rgba(0,0,0,0.75);z-index:1}
+.main-screen .container{position:relative;z-index:2}
+.main-content{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%}
+.profile-circle{width:200px;height:200px;border-radius:50%;overflow:hidden;margin:0 auto 30px;border:5px solid var(--secondary-color);box-shadow:0 10px 30px rgba(0,0,0,0.5);transition:transform 0.5s ease}
+.profile-circle img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease}
+.main-subtitle{font-size:1.5rem;color:var(--secondary-color);text-shadow:0 2px 8px rgba(0,0,0,0.7);margin-bottom:50px}
+.scroll-down{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);color:var(--secondary-color);font-size:2rem;animation:bounce 2s infinite;cursor:pointer;z-index:10}
+@keyframes bounce{0%,20%,50%,80%,100%{transform:translateX(-50%) translateY(0)}40%{transform:translateX(-50%) translateY(-10px)}60%{transform:translateX(-50%) translateY(-5px)}}
+
+.company-section{background-color:var(--light-gray);text-align:center}
+.company-content{display:flex;flex-direction:column;align-items:center;gap:40px;max-width:800px;margin:0 auto}
+.company-logo{width:300px;height:150px;margin-bottom:20px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.company-logo img{width:100%;height:auto;background-color:transparent;mix-blend-mode:multiply;object-fit:cover;transform:scale(1.8)}
+.company-text{flex:1;text-align:center}
+
+/* Обо мне */
+.about-section{background-color:#000;margin-bottom:100px}
+.about-content{display:flex;align-items:center;gap:50px;min-height:600px}
+.about-image{flex:0 0 400px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:var(--card-radius)}
+.about-image img{width:100%;height:auto;border-radius:var(--card-radius);transition:transform 0.5s ease}
+.about-text{flex:1;display:flex;flex-direction:column;justify-content:center;color:#fff}
+.about-text p{color:#fff;margin-bottom:1.2rem}
+.about-text p:last-of-type{margin-bottom:0}
+.personal-info{margin-top:40px;display:flex;gap:25px;justify-content:center;align-items:center;flex-wrap:wrap}
+.contact-circle{width:50px;height:50px;border-radius:50%;background-color:#222;border:1px solid #444;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:var(--transition)}
+.contact-circle img{width:24px;height:24px;filter:brightness(0) invert(1);transition:var(--transition)}
+
+/* ============================= Двери и Творчество (общая механика) ======= */
+.doors-gallery-section,.tshirts-gallery-section{padding:50px 0;background-color:var(--secondary-color);position:relative;overflow:visible}
+.doors-gallery-section{margin-top:60px;padding-top:60px}
+.doors-horizontal-gallery,.tshirts-horizontal-gallery{position:relative;margin:40px auto 0;max-width:1200px;overflow:visible;padding:30px 0}
+.doors-container,.tshirts-container{overflow:hidden;margin:0 60px;padding:20px 10px}
+.doors-track,.tshirts-track{display:flex;gap:30px;transition:transform 0.5s ease;width:100%;align-items:stretch}
+.door-card,.tshirt-card{display:flex;flex-direction:column;flex:0 0 calc(33.333% - 20px);background-color:var(--light-gray);border-radius:var(--card-radius);overflow:hidden;transition:transform 0.5s ease,box-shadow 0.5s ease}
+.tshirt-card{height:600px}
+.door-image,.tshirt-image{width:100%;height:300px;flex-shrink:0;overflow:hidden}
+.door-image img,.tshirt-image img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease}
+.door-info,.tshirt-info{display:flex;flex-direction:column;flex:1;padding:25px;gap:20px}
+.door-name{flex:1;display:flex;align-items:center;justify-content:center;margin:0}
+.tshirt-text{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.tshirt-title{margin:0}
+.tshirt-price{font-size:1.6rem;font-weight:600;color:var(--primary-color);text-align:center;margin:0}
+
+/* ============================= 7. Лекции ================================= */
+.lectures-section{padding:60px 0;background-color:var(--secondary-color);position:relative;overflow:visible}
+.lecture-single-gallery{position:relative;margin:40px auto;max-width:1140px}
+.lecture-single-container{overflow:hidden;margin:0 60px;border-radius:var(--card-radius)}
+.lecture-single-track{display:flex;transition:transform 0.5s ease;width:100%}
+.lecture-single-item{flex:0 0 100%;background-color:var(--light-gray);display:flex;flex-direction:column}
+.lecture-single-media{width:100%;height:450px;overflow:hidden;position:relative}
+.lecture-single-media img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease}
+.lecture-single-overlay{position:absolute;bottom:0;left:0;right:0;padding:20px;background:linear-gradient(to top,rgba(0,0,0,0.9),transparent);display:flex;justify-content:center;pointer-events:none}
+.lecture-single-badge{background-color:var(--primary-color);color:var(--secondary-color);padding:8px 25px;border-radius:50px;font-size:1rem;font-weight:600}
+.lecture-single-info{padding:40px;display:flex;flex-direction:column}
+.lecture-single-title{text-align:center;margin-bottom:15px}
+.lecture-single-speaker{color:var(--medium-gray);font-weight:500;margin-bottom:20px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:1.2rem}
+.lecture-single-description{color:var(--text-color);font-size:1.1rem;line-height:1.6;margin:0 auto 30px;text-align:center;max-width:700px}
+.lecture-single-meta{display:flex;gap:30px;margin-bottom:30px;color:var(--medium-gray);font-size:1.1rem;justify-content:center}
+.lecture-single-speaker i,.lecture-single-meta i{color:var(--primary-color)}
+.lecture-single-meta i{margin-right:8px}
+
+/* ============================= 8. Блог + модалка ========================= */
+.blog-section{padding:80px 0;background-color:var(--secondary-color)}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:40px}
+.blog-card{background-color:var(--light-gray);border-radius:var(--card-radius);overflow:hidden;transition:transform 0.3s ease,box-shadow 0.3s ease;box-shadow:0 5px 15px rgba(0,0,0,0.05);cursor:pointer}
+.blog-image{width:100%;height:250px;overflow:hidden}
+.blog-image img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease}
+.blog-content{padding:25px;display:flex;flex-direction:column;gap:12px}
+.blog-date{font-size:0.85rem;color:var(--medium-gray);font-weight:500}
+.blog-title{font-size:1.4rem;color:var(--primary-color)}
+.blog-text{margin:0}
+.blog-read-more{display:inline-block;align-self:flex-start;color:var(--primary-color);text-decoration:none;font-weight:600;transition:var(--transition);border-bottom:1px solid transparent}
+.blog-load-more{text-align:center;margin-top:50px}
+
+.blog-modal{display:none;position:fixed;inset:0;z-index:10000;background-color:rgba(0,0,0,0.85);backdrop-filter:blur(10px);align-items:center;justify-content:center}
+.blog-modal.show{display:flex}
+.blog-modal-content{background:var(--secondary-color);max-width:700px;width:90%;max-height:85vh;overflow-y:auto;border-radius:20px;position:relative;box-shadow:0 20px 40px rgba(0,0,0,0.3);animation:modalFadeIn 0.3s ease}
+@keyframes modalFadeIn{from{opacity:0;transform:scale(0.95)}to{opacity:1;transform:scale(1)}}
+.blog-modal-close{position:absolute;top:15px;right:20px;font-size:32px;font-weight:700;line-height:1;cursor:pointer;color:var(--medium-gray);transition:var(--transition)}
+.blog-modal-body{padding:30px}
+.blog-modal-image{width:100%;height:350px;overflow:hidden;border-radius:var(--card-radius);margin-bottom:20px}
+.blog-modal-image img{width:100%;height:100%;object-fit:cover}
+.blog-modal-date{font-size:0.9rem;color:var(--medium-gray);margin-bottom:10px}
+.blog-modal-title{font-size:1.8rem;color:var(--primary-color);margin-bottom:20px}
+.blog-modal-text{line-height:1.7;color:var(--text-color)}
+.blog-modal-text p{margin-bottom:15px}
+
+/* ============================= 9. Преимущества =========================== */
+.advantages-section{background-color:var(--light-gray);padding:80px 0}
+.advantages-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;max-width:800px;margin:80px auto 0}
+.advantage-card{text-align:center;display:flex;flex-direction:column;align-items:center;gap:15px}
+.advantage-icon-box{width:100px;height:100px;border-radius:20px;background-color:var(--secondary-color);border:2px solid var(--primary-color);display:flex;align-items:center;justify-content:center;transition:all 0.3s ease;box-shadow:0 5px 15px rgba(0,0,0,0.05)}
+.advantage-text{font-weight:500;max-width:150px}
+
+/* ============================= 10. Партнёры ============================== */
+.partners-section{padding:80px 0;background-color:#000}
+.partners-category{margin-bottom:20px}
+.partners-category:last-child{margin-bottom:0}
+.partners-category-title{font-size:1.8rem;color:#fff;text-align:center;margin-bottom:10px}
+.partners-horizontal-gallery{position:relative;margin:0 auto;max-width:1200px;overflow:visible;padding:20px 0;height:100px}
+.partners-container{overflow:hidden;margin:0 60px;padding:5px;height:100%}
+.partners-track{display:flex;gap:15px;transition:transform 0.5s ease;width:100%;height:100%}
+.partner-card{flex:0 0 calc(25% - 12px);background-color:#222;border:1px solid #444;border-radius:12px;padding:15px;display:flex;align-items:center;justify-content:center;text-align:center;transition:all 0.3s ease;cursor:pointer;text-decoration:none;height:100%}
+.partner-name{font-weight:600;color:#fff;transition:color 0.3s ease}
+
+/* ============================= 11. Контакты + форма Битрикс ============== */
+.contacts-section{position:relative;padding:100px 0;background-image:url('assets/images/back/back1.png');background-size:cover;background-position:center;background-attachment:fixed}
+.contacts-section::before{content:'';position:absolute;inset:0;background-color:rgba(0,0,0,0.6);z-index:1}
+.contacts-section .container{position:relative;z-index:2;max-width:100%;padding:0 40px}
+.contacts-section .section-title{margin-bottom:50px}
+.contacts-content{display:flex;align-items:center;justify-content:center;gap:30px;max-width:1000px;margin:0 auto}
+.contacts-left{display:flex;flex-direction:column;gap:20px;flex-shrink:0}
+.contact-icon-circle{width:60px;height:60px;border-radius:50%;background-color:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.3);display:flex;align-items:center;justify-content:center;transition:var(--transition);cursor:pointer;text-decoration:none}
+.contact-icon-circle i{font-size:1.5rem;color:#fff}
+.bitrix-form-wrapper{flex:1;min-width:280px;max-width:500px}
+
+/* Модалка с формой заказа (создаётся из JS) */
+#orderFormModal{position:fixed;inset:0;background:rgba(0,0,0,0.75);backdrop-filter:blur(6px);z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px}
+#orderFormModal .order-modal-inner{position:relative;max-width:600px;width:100%;max-height:90vh}
+#orderFormModal .order-modal-content{max-height:90vh;overflow-y:auto}
+#orderFormModal .order-modal-close{position:absolute;top:-40px;right:0;z-index:2;background:none;border:none;color:#fff;font-size:32px;line-height:1;cursor:pointer;padding:0}
+#orderFormModal .bitrix-form-wrapper{max-width:100%;margin:0 auto}
+
+/* ============================= 12. Футер, cookie, анимации =============== */
+.footer{background-color:var(--primary-color);color:var(--secondary-color);padding:40px 0}
+.footer-content{display:flex;flex-direction:column;align-items:center;text-align:center}
+.footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.footer-logo img{height:40px;width:auto}
+.footer-logo span{font-size:1.5rem}
+.footer-text p{margin-bottom:10px;color:rgba(255,255,255,0.7)}
+
+/* Cookie-баннер */
+.cookie-banner{
+    position:fixed;left:50%;bottom:24px;z-index:9500;
+    display:flex;align-items:center;justify-content:space-between;gap:24px;
+    width:min(760px,calc(100% - 32px));padding:18px 24px;
+    background-color:rgba(0,0,0,0.82);backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,0.15);border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.35);
+    opacity:0;visibility:hidden;pointer-events:none;
+    transform:translateX(-50%) translateY(24px);
+    transition:opacity 0.4s ease,transform 0.4s ease,visibility 0.4s
+}
+.cookie-banner.show{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.cookie-banner p{color:#fff;margin:0;font-size:16px;line-height:1.5}
+.cookie-btn{flex-shrink:0;background-color:var(--secondary-color);color:var(--primary-color);padding:12px 34px}
+
+/* Плавное появление секций (класс .reveal навешивает JS — без JS всё видно) */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease}
+.js .reveal.animate{opacity:1;transform:none}
+
+/* ============================= 13. Hover — только для мыши =============== */
+/* Вынесено в один блок: на тач-устройствах эффекты не «залипают» после тапа */
+@media (hover:hover) and (pointer:fine){
+    .menu-wrapper:hover .dropdown-menu,.menu-wrapper .dropdown-menu:hover{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+    .menu-icon:hover{background-color:rgba(0,0,0,0.8);color:var(--secondary-color);transform:scale(1.1)}
+    .dropdown-link:hover{background-color:var(--light-gray);color:var(--primary-color);padding-left:35px}
+
+    .btn:hover,.door-add-btn:hover,.tshirt-add-btn:hover,.lecture-single-enroll-btn:hover,
+    .blog-load-more-btn:hover{background-color:var(--dark-gray);transform:translateY(-2px);box-shadow:var(--shadow)}
+    .blog-collapse-btn:hover{background-color:var(--primary-color);color:var(--secondary-color);transform:translateY(-2px);box-shadow:var(--shadow)}
+    .cookie-btn:hover{background-color:var(--light-gray);transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,0.35)}
+
+    .doors-btn:hover,.tshirts-btn:hover,.lecture-single-btn:hover{background-color:var(--primary-color);color:var(--secondary-color);transform:scale(1.1)}
+    .partners-btn:hover{background-color:#fff;color:#000;border-color:#fff;transform:scale(1.1)}
+
+    .profile-circle:hover,.profile-circle:hover img{transform:scale(1.08)}
+    .about-image:hover img{transform:scale(1.08)}
+    .contact-circle:hover{background-color:#fff;transform:scale(1.1)}
+    .contact-circle:hover img{filter:brightness(0) invert(0)}
+    .contact-icon-circle:hover{background-color:var(--primary-color);border-color:var(--primary-color);transform:scale(1.1)}
+
+    .door-card:hover,.tshirt-card:hover{transform:translateY(-10px);box-shadow:0 18px 35px rgba(0,0,0,0.12)}
+    .door-card:hover .door-image img,.tshirt-card:hover .tshirt-image img,
+    .lecture-single-item:hover .lecture-single-media img{transform:scale(1.05)}
+
+    .blog-card:hover{transform:translateY(-8px);box-shadow:0 15px 30px rgba(0,0,0,0.1)}
+    .blog-card:hover .blog-image img{transform:scale(1.05)}
+    .blog-read-more:hover{border-bottom-color:var(--primary-color);transform:translateX(5px)}
+    .blog-modal-close:hover{color:var(--primary-color)}
+
+    .advantage-card:hover .advantage-icon-box{background-color:var(--primary-color);transform:translateY(-5px)}
+    .advantage-card:hover .advantage-number{color:var(--secondary-color)}
+
+    .partner-card:hover{background-color:#fff;transform:translateY(-5px);box-shadow:0 10px 25px rgba(255,255,255,0.1)}
+    .partner-card:hover .partner-name{color:#000}
+}
+
+/* ============================= 14. Адаптив ============================== */
+
+/* ---------- ≤ 992px: планшеты и меньше ---------- */
+@media (max-width:992px){
+    .about-content{flex-direction:column;min-height:auto}
+    .about-image{max-width:400px}
+    .advantages-grid{grid-template-columns:repeat(2,1fr);gap:15px;max-width:500px;margin:30px auto 0;padding:0 15px}
+    .advantage-card{padding:20px 10px}
+    .advantage-icon-box{width:80px;height:80px}
+    .advantage-number{font-size:1.6rem}
+    .blog-grid{grid-template-columns:repeat(2,1fr)}
+    .partner-card{flex:0 0 calc(33.333% - 12px)}
+    .partners-container{margin:0 50px}
+    .lecture-single-controls{left:-15px;right:-15px}
+    .contacts-content{gap:25px}
+    .contacts-left{gap:18px}
+    .contact-icon-circle{width:55px;height:55px}
+}
+
+/* ---------- 769–992px: только планшет ---------- */
+@media (min-width:769px) and (max-width:992px){
+    .company-logo{height:160px}
+    .company-logo img{transform:scale(1.1)}
+    .about-content{padding:0 30px}
+    .about-image{max-width:450px}
+    .about-image img{aspect-ratio:1/1;object-fit:cover}
+    .about-text{text-align:center}
+    .about-text .section-title{margin-bottom:60px}
+    .about-text p{max-width:700px;margin-left:auto;margin-right:auto}
+    .doors-container,.tshirts-container{margin:0 50px;padding:20px 15px}
+    .door-card,.tshirt-card{flex:0 0 calc(50% - 15px)}
+    .tshirt-card{height:550px}
+    .door-image,.tshirt-image{height:250px}
+    .tshirts-controls{left:-20px;right:-20px}
+}
+
+/* ---------- ≤ 768px: телефоны ---------- */
+@media (max-width:768px){
+    .section{padding:70px 0}
+    .section-title{font-size:2rem;margin-bottom:2rem}
+    .main-title{font-size:2.6rem}
+    .main-subtitle{font-size:1.15rem}
+    /* background-attachment:fixed ломается в iOS Safari */
+    .main-screen,.contacts-section{background-attachment:scroll}
+
+    .logo{top:15px;left:15px}
+    .menu-wrapper{top:15px;right:15px}
+    .logo-img,.menu-icon{width:45px;height:45px}
+
+    .company-logo{width:280px;height:140px}
+    .company-logo img{transform:scale(1.15)}
+    .about-section{margin-bottom:60px}
+    .about-content{padding:0 15px}
+    .about-image{max-width:350px}
+    .about-text .section-title{margin-bottom:55px}
+    .about-text p{padding:0 10px}
+    .personal-info{gap:15px}
+    .contact-circle{width:45px;height:45px}
+    .contact-circle img{width:22px;height:22px}
+
+    /* Карусели: нативная прокрутка пальцем, стрелки скрыты */
+    .doors-container,.tshirts-container,.partners-container,.lecture-single-container{margin:0 20px;padding:10px;overflow:visible}
+    .doors-track,.tshirts-track,.partners-track,.lecture-single-track{
+        overflow-x:auto;scroll-snap-type:x mandatory;gap:15px;
+        transform:none!important;transition:none!important;
+        -webkit-overflow-scrolling:touch;scrollbar-width:none
+    }
+    .doors-track::-webkit-scrollbar,.tshirts-track::-webkit-scrollbar,
+    .partners-track::-webkit-scrollbar,.lecture-single-track::-webkit-scrollbar{display:none}
+    .door-card,.tshirt-card,.lecture-single-item,.partner-card{flex:0 0 85%;scroll-snap-align:start;height:auto}
+    .doors-controls,.tshirts-controls,.lecture-single-controls,.partners-controls{display:none}
+
+    /* Скруглённые углы у всех карточек на мобильных */
+    .door-card,.tshirt-card,.lecture-single-item,.partner-card,.blog-card{border-radius:var(--card-radius-mobile);overflow:hidden}
+    .door-image,.tshirt-image,.lecture-single-media,.blog-image{border-radius:var(--card-radius-mobile) var(--card-radius-mobile) 0 0;overflow:hidden}
+    .door-info,.tshirt-info,.lecture-single-info,.blog-content{border-radius:0 0 var(--card-radius-mobile) var(--card-radius-mobile)}
+
+    .door-image,.tshirt-image,.lecture-single-media{height:220px}
+    .door-name,.tshirt-title,.tshirt-price{font-size:1.2rem}
+    .door-add-btn,.tshirt-add-btn{max-width:100%;padding:10px 20px;font-size:0.9rem}
+    .lecture-single-info{padding:20px}
+    .lecture-single-title{font-size:1.4rem}
+    .lecture-single-speaker{font-size:1rem}
+    .lecture-single-description{font-size:0.9rem;margin-bottom:20px}
+    .lecture-single-meta{gap:15px;font-size:0.9rem;margin-bottom:20px}
+    .lecture-single-enroll-btn{padding:10px 20px;font-size:0.9rem;min-width:140px}
+    .partner-card{padding:15px}
+    .partner-name{font-size:0.9rem}
+
+    .blog-grid{grid-template-columns:1fr;gap:20px;padding:0 15px}
+    .blog-image{height:220px}
+    .blog-title{font-size:1.2rem}
+    .blog-collapse-btn{margin-left:0;margin-top:12px}
+    .blog-modal-body{padding:20px}
+    .blog-modal-image{height:250px}
+    .blog-modal-title{font-size:1.5rem}
+
+    .contacts-section .container{padding:0 15px}
+    .contacts-content{gap:15px}
+    .contacts-left{gap:12px}
+    .contact-icon-circle{width:45px;height:45px}
+    .contact-icon-circle i{font-size:1.2rem}
+    .bitrix-form-wrapper{min-width:200px;max-width:400px}
+
+    .cookie-banner{flex-direction:column;text-align:center;gap:16px;bottom:14px;padding:20px;border-radius:var(--card-radius-mobile)}
+    .cookie-banner p{font-size:15px}
+    .cookie-btn{width:100%}
+}
+
+/* ---------- ≤ 480px: маленькие телефоны ---------- */
+@media (max-width:480px){
+    .section-title{font-size:1.75rem}
+    .main-title{font-size:2.2rem}
+    .company-logo{width:240px;height:130px}
+    .company-logo img{transform:scale(1.1)}
+    .about-image{max-width:300px}
+    .about-text p{padding:0 15px}
+    .advantages-grid{gap:10px}
+    .advantage-icon-box{width:65px;height:65px}
+    .advantage-number{font-size:1.4rem}
+    .door-card,.tshirt-card,.lecture-single-item,.partner-card{flex:0 0 90%}
+    .contacts-content{gap:12px;padding:0 4px}
+    .bitrix-form-wrapper{max-width:300px}
+}
+
+/* ---------- Уважение к системной настройке «меньше движения» ---------- */
+@media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important}
+    .js .reveal{opacity:1;transform:none}
+}
